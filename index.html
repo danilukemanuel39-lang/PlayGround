@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#173b31" />
+  <title>Rescate Michi — una aventura con bigotes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@700;800;900;1000&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="app">
+    <section id="homeScreen" class="screen home-screen active">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Rescate Michi, inicio"><span class="brand-mark">🐾</span><span>rescate<span class="brand-michi">michi</span><small>UNA AVENTURA CON BIGOTES</small></span></a>
+        <div class="wallet"><span class="wallet-icon">🪙</span><span id="coinCount">0</span><span class="wallet-divider"></span><span>💛</span><span id="heartCount">0</span></div>
+        <button class="sound-button" id="soundToggle" aria-label="Activar o silenciar sonido">♫ <span>Sonido</span></button>
+      </header>
+      <div class="home-layout">
+        <div class="home-copy">
+          <div class="eyebrow"><span class="sun-dot"></span> EL BOSQUE TE NECESITA</div>
+          <h1>Pequeñas patas,<br><em>grandes rescates.</em></h1>
+          <p class="intro">Corre entre los árboles, esquiva los peligros y lleva a cada michi perdido a un hogar lleno de amor.</p>
+          <div class="home-actions">
+            <button class="button button-primary" id="playButton"><span>JUGAR</span><span class="button-arrow">➜</span></button>
+            <button class="button button-secondary" id="shelterButton"><span class="button-icon">⌂</span> REFUGIO <span class="rescue-count" id="homeCatCount">0</span></button>
+          </div>
+          <div class="record-row"><span class="record-icon">✦</span><span>Tu próxima aventura empieza con un paso</span></div>
+        </div>
+        <div class="home-art" aria-label="Ilustración de un rescatista y sus gatitos en un bosque">
+          <div class="art-sun"></div><div class="art-cloud cloud-one"></div><div class="art-cloud cloud-two"></div>
+          <div class="distant-hill hill-one"></div><div class="distant-hill hill-two"></div>
+          <div class="art-tree tree-left"><i></i><b></b></div><div class="art-tree tree-right"><i></i><b></b></div>
+          <div class="art-ground"></div>
+          <div class="art-path"></div>
+          <div class="floating-leaf leaf-one">✦</div><div class="floating-leaf leaf-two">✿</div><div class="floating-leaf leaf-three">✦</div>
+          <div class="rescue-character"><div class="backpack"><span>🐱</span><span>🐱</span></div><div class="char-head"><div class="hair"></div><div class="face"><i></i><i></i><b></b></div><div class="cap">✦</div></div><div class="char-body"><div class="strap"></div><div class="badge">✚</div></div><div class="char-leg leg-left"></div><div class="char-leg leg-right"></div></div>
+          <div class="art-dog dog-one">🐕</div><div class="art-dog dog-two">🐕</div>
+          <div class="art-caption"><span class="caption-heart">♥</span><span><b>Un hogar para cada michi</b><small>El bosque guarda muchas historias</small></span></div>
+          <div class="sparkle sparkle-a">✧</div><div class="sparkle sparkle-b">✦</div>
+        </div>
+      </div>
+      <footer class="home-footer"><span>HECHO CON <b>♥</b> Y MUCHOS BIGOTES</span><span>← → CAMBIAR CARRIL &nbsp; · &nbsp; ↑ SALTAR &nbsp; · &nbsp; ↓ DESLIZARSE</span></footer>
+    </section>
+
+    <section id="shelterScreen" class="screen shelter-screen">
+      <header class="topbar shelter-topbar">
+        <button class="back-button" id="homeFromShelter">← <span>Inicio</span></button>
+        <a class="brand compact-brand" href="#"><span class="brand-mark">🐾</span><span>rescate<span class="brand-michi">michi</span></span></a>
+        <div class="wallet"><span class="wallet-icon">🪙</span><span id="shelterCoinCount">0</span><span class="wallet-divider"></span><span>💛</span><span id="shelterHeartCount">0</span></div>
+      </header>
+      <div class="shelter-wrap">
+        <div class="section-heading"><div><div class="eyebrow"><span class="sun-dot"></span> UN RINCÓN SEGURO</div><h1>El refugio <span class="heading-paw">🐾</span></h1><p>Cada michi rescatado merece cuidado, calma y muchos mimos.</p></div><button class="button button-primary mini-play" id="playFromShelter">＋ RESCATAR MÁS</button></div>
+        <div class="shelter-content">
+          <aside class="cat-rail"><div class="rail-heading"><span>TUS MICHIS</span><span id="railCount" class="rail-count">0</span></div><div id="catList" class="cat-list"></div><div class="rail-note"><span>💛</span><p>Un poquito de cariño cada día hace toda la diferencia.</p></div></aside>
+          <div class="cat-detail" id="catDetail"></div>
+        </div>
+      </div>
+      <footer class="home-footer"><span>UN HOGAR PARA CADA MICHI <b>♥</b></span><span>EL AMOR TAMBIÉN ES UNA AVENTURA</span></footer>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen">
+      <canvas id="gameCanvas" aria-label="Carrera de rescate en el bosque"></canvas>
+      <div class="game-vignette"></div>
+      <div class="game-hud"><button class="pause-button" id="pauseButton">Ⅱ <span>Pausa</span></button><div class="run-stats"><div class="hud-pill"><span>🪙</span><b id="runCoins">0</b></div><div class="hud-pill"><span>🐱</span><b id="runCats">0</b></div><div class="hud-distance"><span>RECORRIDO</span><b><span id="distance">0</span> m</b></div></div></div>
+      <div class="chase-meter"><span>🐕</span><div><small>¡LOS PERRITOS SE ACERCAN!</small><i><b id="chaseFill"></b></i></div><span>🐾</span></div>
+      <div class="lane-dots" aria-label="Carril actual"><i></i><i class="selected"></i><i></i></div>
+      <div class="game-tip" id="gameTip">¡Recoge gatitos y esquiva los obstáculos!</div>
+      <div class="touch-controls"><button data-action="left" aria-label="Carril izquierdo">←</button><button data-action="jump" aria-label="Saltar">↑</button><button data-action="slide" aria-label="Deslizarse">↓</button><button data-action="right" aria-label="Carril derecho">→</button></div>
+      <div id="pauseOverlay" class="game-overlay hidden"><div class="overlay-card"><div class="overlay-emoji">🌿</div><div class="eyebrow">TOMA AIRE, RESCATISTA</div><h2>En pausa</h2><p>Los michis esperan a que vuelvas.</p><button class="button button-primary" id="resumeButton">SEGUIR CORRIENDO <span>➜</span></button><button class="text-button" id="quitButton">Terminar aventura</button></div></div>
+      <div id="endOverlay" class="game-overlay hidden"><div class="overlay-card end-card"><div id="endEmoji" class="overlay-emoji">🐾</div><div class="eyebrow">MISIÓN COMPLETADA</div><h2 id="endTitle">¡Buen rescate!</h2><p id="endMessage">Cada patita encontró el camino a casa.</p><div class="results"><div><b id="endCats">0</b><span>michis rescatados</span></div><div><b id="endCoins">0</b><span>monedas reunidas</span></div><div><b id="endDistance">0 m</b><span>recorridos</span></div></div><button class="button button-primary" id="returnHome">VOLVER AL REFUGIO <span>➜</span></button><button class="text-button" id="runAgain">Intentarlo otra vez</button></div></div>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script src="game.js"></script>
+</body>
+</html>
